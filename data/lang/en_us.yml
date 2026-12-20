@@ -58,6 +58,12 @@ phase:
   game_loop:
     name: Game Loop
     detail: The main and the infinite loop
+  game_time_sync:
+    name: Game Time Sync
+    detail: Sync gametime to client
+  game_time_update:
+    name: Game Time Update
+    detail: Update gametime in the Overworld
   ice_and_snow:
     name: Ice and Snow
     detail: Forming ice and snow
@@ -127,6 +133,9 @@ phase:
   world_border:
     name: World Border
     detail: World border update
+  world_clock_update:
+    name: World Clock Update
+    detail: Update world clocks
   world_time_sync:
     name: World Time Sync
     detail: Sync world time to client

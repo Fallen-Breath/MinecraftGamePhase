@@ -17,6 +17,7 @@ mc_version:
   '1.21.9': '1.21.9'
   '1.21.10': '1.21.10'
   '1.21.11': '1.21.11'
+  '26.1': '26.1 ~ 26.3'
 
 important_phases:
   - auto_save
@@ -27,9 +28,11 @@ important_phases:
   - entity
   - for_each_block_ticking_chunk
   - for_each_spawning_chunk
+  - game_time_update
   - natural_spawning
   - player_action
   - player_entity
   - tile_entity
   - tile_tick
+  - world_clock_update
   - world_time_update

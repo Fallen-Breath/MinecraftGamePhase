@@ -58,6 +58,12 @@ phase:
   game_loop:
     name: 游戏循环
     detail: 无限执行的主循环
+  game_time_sync:
+    name: 同步游戏时间
+    detail: 向客户端同步 gametime
+  game_time_update:
+    name: 更新游戏时间
+    detail: 在主世界更新 gametime
   ice_and_snow:
     name: 冰雪
     detail: 结冰、积雪
@@ -127,6 +133,9 @@ phase:
   world_border:
     name: 世界边界
     detail: 更新世界边界
+  world_clock_update:
+    name: 更新世界时钟
+    detail: 更新各个世界时钟
   world_time_sync:
     name: 同步世界时间
     detail: 向客户端同步世界时间
