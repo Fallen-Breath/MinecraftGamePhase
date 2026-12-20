@@ -23,7 +23,6 @@ Game Loop
         Entity Tracker
         Chunk Unload
         Tile Tick
-        Portal Cache
         Raid
         Wandering Trader Spawning
         Block Event
