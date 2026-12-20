@@ -15,6 +15,5 @@ Game Loop
         Tile Entity
     Player Entity
     Auto save
-    Player Action
 ```
 

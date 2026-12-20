@@ -36,7 +36,6 @@ Game Loop
         Player Entity
     Console
     Auto save
-    Player Action
     Async task
 ```
 
