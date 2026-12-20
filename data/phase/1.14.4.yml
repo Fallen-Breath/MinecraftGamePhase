@@ -22,6 +22,7 @@ game_loop:
       - entity_tracker
       - chunk_unload
       - tile_tick
+      - portal_cache
       - raid
       - wandering_trader_spawning
       - block_event

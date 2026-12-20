@@ -4,7 +4,11 @@ async_task:
       mapping: mcp
       reference: net.minecraft.util.Util#runTask
       caller: net.minecraft.server.MinecraftServer#updateTimeLightAndEntities
-    - mc_versions: ['1.14.4']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.server.MinecraftServer#method_16208
+      caller: net.minecraft.server.MinecraftServer#run
+    - mc_versions: ['1.14.4', '1.15.2']
       mapping: mojmap
       reference: net.minecraft.server.MinecraftServer#waitUntilNextTick
       caller: net.minecraft.server.MinecraftServer#run
@@ -18,7 +22,11 @@ auto_save:
       mapping: mcp
       reference: net.minecraft.server.MinecraftServer#saveAllWorlds
       caller: net.minecraft.server.MinecraftServer#tick
-    - mc_versions: ['1.14.4', '1.16.5', '1.17', '1.17.1']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.server.MinecraftServer#save
+      caller: net.minecraft.server.MinecraftServer#tick
+    - mc_versions: ['1.14.4', '1.15.2', '1.16.5', '1.17', '1.17.1']
       mapping: mojmap
       reference: net.minecraft.server.MinecraftServer#saveAllChunks
       caller: net.minecraft.server.MinecraftServer#tickServer
@@ -36,7 +44,11 @@ block_change_sync:
       mapping: mcp
       reference: net.minecraft.server.management.PlayerChunkMapEntry#tick
       caller: net.minecraft.server.management.PlayerChunkMap#tick
-    - mc_versions: ['1.14.4', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.server.world.ChunkHolder#flushUpdates
+      caller: net.minecraft.server.world.ServerChunkManager#tickChunks
+    - mc_versions: ['1.14.4', '1.15.2', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
       mapping: mojmap
       reference: net.minecraft.server.level.ChunkHolder#broadcastChanges
       caller: net.minecraft.server.level.ServerChunkCache#tickChunks
@@ -46,13 +58,21 @@ block_event:
       mapping: mcp
       reference: net.minecraft.world.WorldServer#sendQueuedBlockEvents
       caller: net.minecraft.world.WorldServer#tick
-    - mc_versions: ['1.14.4', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.server.world.ServerWorld#sendBlockActions
+      caller: net.minecraft.server.world.ServerWorld#tick
+    - mc_versions: ['1.14.4', '1.15.2', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
       mapping: mojmap
       reference: net.minecraft.server.level.ServerLevel#runBlockEvents
       caller: net.minecraft.server.level.ServerLevel#tick
 cat_spawning:
   code_references:
-    - mc_versions: ['1.14.4']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.world.gen.CatSpawner#spawn
+      caller: net.minecraft.world.gen.chunk.OverworldChunkGenerator#spawnEntities
+    - mc_versions: ['1.14.4', '1.15.2']
       mapping: mojmap
       reference: net.minecraft.world.entity.npc.CatSpawner#tick
       caller: net.minecraft.world.level.levelgen.OverworldLevelSource#tickCustomSpawners
@@ -70,7 +90,11 @@ chunk_tick:
       mapping: mcp
       reference: net.minecraft.world.WorldServer#tickBlocks
       caller: net.minecraft.world.WorldServer#tick
-    - mc_versions: ['1.14.4', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.server.world.ServerWorld#tickChunk
+      caller: net.minecraft.server.world.ServerChunkManager#tickChunks
+    - mc_versions: ['1.14.4', '1.15.2', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
       mapping: mojmap
       reference: net.minecraft.server.level.ServerLevel#tickChunk
       caller: net.minecraft.server.level.ServerChunkCache#tickChunks
@@ -80,7 +104,11 @@ chunk_unload:
       mapping: mcp
       reference: net.minecraft.world.gen.ChunkProviderServer#tick
       caller: net.minecraft.world.WorldServer#tick
-    - mc_versions: ['1.14.4', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.server.world.ThreadedAnvilChunkStorage#tick(java.util.function.BooleanSupplier)
+      caller: net.minecraft.server.world.ServerChunkManager#tick(java.util.function.BooleanSupplier)
+    - mc_versions: ['1.14.4', '1.15.2', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
       mapping: mojmap
       reference: net.minecraft.server.level.ChunkMap#tick(java.util.function.BooleanSupplier)
       caller: net.minecraft.server.level.ServerChunkCache#tick
@@ -94,7 +122,11 @@ command_function:
       mapping: mcp
       reference: net.minecraft.advancements.FunctionManager#tick
       caller: net.minecraft.server.MinecraftServer#updateTimeLightAndEntities
-    - mc_versions: ['1.14.4', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.server.function.CommandFunctionManager#tick
+      caller: net.minecraft.server.MinecraftServer#tickWorlds
+    - mc_versions: ['1.14.4', '1.15.2', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
       mapping: mojmap
       reference: net.minecraft.server.ServerFunctionManager#tick
       caller: net.minecraft.server.MinecraftServer#tickChildren
@@ -104,7 +136,11 @@ console:
       mapping: mcp
       reference: net.minecraft.server.dedicated.DedicatedServer#executePendingCommands
       caller: net.minecraft.server.dedicated.DedicatedServer#updateTimeLightAndEntities
-    - mc_versions: ['1.14.4', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.server.dedicated.MinecraftDedicatedServer#executeQueuedCommands
+      caller: net.minecraft.server.dedicated.MinecraftDedicatedServer#tickWorlds
+    - mc_versions: ['1.14.4', '1.15.2', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
       mapping: mojmap
       reference: net.minecraft.server.dedicated.DedicatedServer#handleConsoleInputs
       caller: net.minecraft.server.dedicated.DedicatedServer#tickChildren
@@ -118,7 +154,11 @@ dragon_fight:
       mapping: mcp
       reference: net.minecraft.world.end.DragonFightManager#tick
       caller: net.minecraft.world.dimension.EndDimension#tick
-    - mc_versions: ['1.14.4']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.entity.boss.dragon.EnderDragonFight#tick
+      caller: net.minecraft.world.dimension.TheEndDimension#update
+    - mc_versions: ['1.14.4', '1.15.2']
       mapping: mojmap
       reference: net.minecraft.world.level.dimension.end.EndDragonFight#tick
       caller: net.minecraft.world.level.dimension.end.TheEndDimension#tick
@@ -136,7 +176,11 @@ entity:
       mapping: mcp
       reference: net.minecraft.world.World#tickEntity(net.minecraft.entity.Entity)
       caller: net.minecraft.world.World#tickEntities
-    - mc_versions: ['1.14.4', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.world.World#tickEntity
+      caller: net.minecraft.server.world.ServerWorld#tick
+    - mc_versions: ['1.14.4', '1.15.2', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
       mapping: mojmap
       reference: net.minecraft.world.level.Level#guardEntityTick
       caller: net.minecraft.server.level.ServerLevel#tick
@@ -152,13 +196,20 @@ entity_tracker:
       mapping: mcp
       reference: net.minecraft.entity.EntityTracker#tick
       caller: net.minecraft.server.MinecraftServer#updateTimeLightAndEntities
-    - mc_versions: ['1.14.4', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.server.world.ThreadedAnvilChunkStorage#tickPlayerMovement
+      caller: net.minecraft.server.world.ServerChunkManager#tickChunks
+    - mc_versions: ['1.14.4', '1.15.2', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
       mapping: mojmap
       reference: net.minecraft.server.level.ChunkMap#tick
       caller: net.minecraft.server.level.ServerChunkCache#tickChunks
 for_each_chunk:
   code_references:
-    - mc_versions: ['1.14.4', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.server.world.ServerChunkManager#tickChunks
+    - mc_versions: ['1.14.4', '1.15.2', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
       mapping: mojmap
       reference: net.minecraft.server.level.ServerChunkCache#tickChunks
 for_each_world:
@@ -166,7 +217,10 @@ for_each_world:
     - mc_versions: ['1.12.2', '1.13.2']
       mapping: mcp
       reference: net.minecraft.server.MinecraftServer#updateTimeLightAndEntities
-    - mc_versions: ['1.14.4', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.server.MinecraftServer#tickWorlds
+    - mc_versions: ['1.14.4', '1.15.2', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
       mapping: mojmap
       reference: net.minecraft.server.MinecraftServer#tickChildren
 game_event:
@@ -180,7 +234,10 @@ game_loop:
     - mc_versions: ['1.12.2', '1.13.2']
       mapping: mcp
       reference: net.minecraft.server.MinecraftServer#run
-    - mc_versions: ['1.14.4']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.server.MinecraftServer#run
+    - mc_versions: ['1.14.4', '1.15.2']
       mapping: mojmap
       reference: net.minecraft.server.MinecraftServer#run
     - mc_versions: ['1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
@@ -194,7 +251,10 @@ ice_and_snow:
     - mc_versions: ['1.13.2']
       mapping: mcp
       reference: net.minecraft.world.WorldServer#tickBlocks
-    - mc_versions: ['1.14.4', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.server.world.ServerWorld#tickChunk
+    - mc_versions: ['1.14.4', '1.15.2', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
       mapping: mojmap
       reference: net.minecraft.server.level.ServerLevel#tickChunk
 light_logic:
@@ -213,7 +273,11 @@ natural_spawning:
       mapping: mcp
       reference: net.minecraft.world.WorldEntitySpawner#findChunksForSpawning
       caller: net.minecraft.world.WorldServer#tick
-    - mc_versions: ['1.14.4']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.world.SpawnHelper#spawnEntitiesInChunk
+      caller: net.minecraft.server.world.ServerChunkManager#tickChunks
+    - mc_versions: ['1.14.4', '1.15.2']
       mapping: mojmap
       reference: net.minecraft.world.level.NaturalSpawner#spawnCategoryForChunk
       caller: net.minecraft.server.level.ServerChunkCache#tickChunks
@@ -231,13 +295,21 @@ network:
       mapping: mcp
       reference: net.minecraft.network.NetworkSystem#tick
       caller: net.minecraft.server.MinecraftServer#updateTimeLightAndEntities
-    - mc_versions: ['1.14.4', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.server.ServerNetworkIo#tick
+      caller: net.minecraft.server.MinecraftServer#tickWorlds
+    - mc_versions: ['1.14.4', '1.15.2', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
       mapping: mojmap
       reference: net.minecraft.server.network.ServerConnectionListener#tick
       caller: net.minecraft.server.MinecraftServer#tickChildren
 patrol_spawning:
   code_references:
-    - mc_versions: ['1.14.4']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.world.gen.PillagerSpawner#spawn
+      caller: net.minecraft.world.gen.chunk.OverworldChunkGenerator#spawnEntities
+    - mc_versions: ['1.14.4', '1.15.2']
       mapping: mojmap
       reference: net.minecraft.world.level.levelgen.PatrolSpawner#tick
       caller: net.minecraft.world.level.levelgen.OverworldLevelSource#tickCustomSpawners
@@ -250,7 +322,11 @@ phantom_spawning:
     - mc_versions: ['1.13.2']
       mapping: mcp
       reference: net.minecraft.world.PhantomSpawner#spawnMobs
-    - mc_versions: ['1.14.4']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.world.gen.PhantomSpawner#spawn
+      caller: net.minecraft.world.gen.chunk.OverworldChunkGenerator#spawnEntities
+    - mc_versions: ['1.14.4', '1.15.2']
       mapping: mojmap
       reference: net.minecraft.world.level.levelgen.PhantomSpawner#tick
       caller: net.minecraft.world.level.levelgen.OverworldLevelSource#tickCustomSpawners
@@ -263,7 +339,10 @@ player_action:
     - mc_versions: ['1.12.2', '1.13.2']
       mapping: mcp
       reference: net.minecraft.network.PacketThreadUtil#checkThreadAndEnqueue
-    - mc_versions: ['1.14.4', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.network.NetworkThreadUtils#forceMainThread
+    - mc_versions: ['1.14.4', '1.15.2', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
       mapping: mojmap
       reference: net.minecraft.network.protocol.PacketUtils#ensureRunningOnSameThread
 player_entity:
@@ -276,7 +355,11 @@ player_entity:
       mapping: mcp
       reference: net.minecraft.network.NetHandlerPlayServer#tick
       caller: net.minecraft.network.NetworkManager#tick
-    - mc_versions: ['1.14.4', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.server.network.ServerPlayNetworkHandler#tick
+      caller: net.minecraft.network.ClientConnection#tick
+    - mc_versions: ['1.14.4', '1.15.2', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
       mapping: mojmap
       reference: net.minecraft.server.network.ServerGamePacketListenerImpl#tick
       caller: net.minecraft.network.Connection#tick
@@ -306,9 +389,21 @@ portal_cache:
       mapping: mcp
       reference: net.minecraft.world.Teleporter#tick
       caller: net.minecraft.world.WorldServer#tick
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.world.PortalForcer#tick
+      caller: net.minecraft.server.world.ServerWorld#tick
+    - mc_versions: ['1.14.4']
+      mapping: mojmap
+      reference: net.minecraft.world.level.PortalForcer#tick
+      caller: net.minecraft.server.level.ServerLevel#tick
 raid:
   code_references:
-    - mc_versions: ['1.14.4', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.entity.raid.RaidManager#tick
+      caller: net.minecraft.server.world.ServerWorld#tick
+    - mc_versions: ['1.14.4', '1.15.2', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
       mapping: mojmap
       reference: net.minecraft.world.entity.raid.Raids#tick
       caller: net.minecraft.server.level.ServerLevel#tick
@@ -320,7 +415,10 @@ random_tick:
     - mc_versions: ['1.13.2']
       mapping: mcp
       reference: net.minecraft.world.WorldServer#tickBlocks
-    - mc_versions: ['1.14.4', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.server.world.ServerWorld#tickChunk
+    - mc_versions: ['1.14.4', '1.15.2', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
       mapping: mojmap
       reference: net.minecraft.server.level.ServerLevel#tickChunk
 sleeping:
@@ -329,10 +427,13 @@ sleeping:
       mapping: mcp
       reference: net.minecraft.world.WorldServer#wakeAllPlayers
       caller: net.minecraft.world.WorldServer#tick
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.server.world.ServerWorld#tick
     - mc_versions: ['1.14.4']
       mapping: mojmap
       reference: net.minecraft.server.level.ServerLevel#tick
-    - mc_versions: ['1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
+    - mc_versions: ['1.15.2', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
       mapping: mojmap
       reference: net.minecraft.server.level.ServerLevel#wakeUpAllPlayers
       caller: net.minecraft.server.level.ServerLevel#tick
@@ -342,7 +443,11 @@ special_spawning:
       mapping: mcp
       reference: net.minecraft.world.gen.ChunkProviderServer#spawnMobs
       caller: net.minecraft.world.WorldServer#tick
-    - mc_versions: ['1.14.4']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.world.gen.chunk.OverworldChunkGenerator#spawnEntities
+      caller: net.minecraft.server.world.ServerChunkManager#tickChunks
+    - mc_versions: ['1.14.4', '1.15.2']
       mapping: mojmap
       reference: net.minecraft.world.level.levelgen.OverworldLevelSource#tickCustomSpawners
       caller: net.minecraft.server.level.ServerChunkCache#tickChunks
@@ -358,12 +463,19 @@ thunder:
     - mc_versions: ['1.13.2']
       mapping: mcp
       reference: net.minecraft.world.WorldServer#tickBlocks
-    - mc_versions: ['1.14.4', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.server.world.ServerWorld#tickChunk
+    - mc_versions: ['1.14.4', '1.15.2', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
       mapping: mojmap
       reference: net.minecraft.server.level.ServerLevel#tickChunk
 ticket:
   code_references:
-    - mc_versions: ['1.14.4', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.server.world.ChunkTicketManager#purge
+      caller: net.minecraft.server.world.ServerChunkManager#tick(java.util.function.BooleanSupplier)
+    - mc_versions: ['1.14.4', '1.15.2', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
       mapping: mojmap
       reference: net.minecraft.server.level.DistanceManager#purgeStaleTickets
       caller: net.minecraft.server.level.ServerChunkCache#tick
@@ -377,7 +489,11 @@ tile_entity:
       mapping: mcp
       reference: net.minecraft.util.ITickable#tick
       caller: net.minecraft.world.World#tickEntities
-    - mc_versions: ['1.14.4', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.world.World#tickBlockEntities
+      caller: net.minecraft.server.world.ServerWorld#tick
+    - mc_versions: ['1.14.4', '1.15.2', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
       mapping: mojmap
       reference: net.minecraft.world.level.Level#tickBlockEntities
       caller: net.minecraft.server.level.ServerLevel#tick
@@ -391,7 +507,11 @@ tile_tick:
       mapping: mcp
       reference: net.minecraft.world.WorldServer#tickPending
       caller: net.minecraft.world.WorldServer#tick
-    - mc_versions: ['1.14.4', '1.16.5', '1.17', '1.17.1']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.server.world.ServerTickScheduler#tick
+      caller: net.minecraft.server.world.ServerWorld#tick
+    - mc_versions: ['1.14.4', '1.15.2', '1.16.5', '1.17', '1.17.1']
       mapping: mojmap
       reference: net.minecraft.world.level.ServerTickList#tick
       caller: net.minecraft.server.level.ServerLevel#tick
@@ -407,7 +527,11 @@ village:
       caller: net.minecraft.world.WorldServer#tick
 wandering_trader_spawning:
   code_references:
-    - mc_versions: ['1.14.4']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.world.WanderingTraderManager#tick
+      caller: net.minecraft.server.world.ServerWorld#tick
+    - mc_versions: ['1.14.4', '1.15.2']
       mapping: mojmap
       reference: net.minecraft.world.entity.npc.WanderingTraderSpawner#tick
       caller: net.minecraft.server.level.ServerLevel#tick
@@ -425,7 +549,10 @@ weather:
       mapping: mcp
       reference: net.minecraft.world.World#tickWeather
       caller: net.minecraft.world.World#tick
-    - mc_versions: ['1.14.4', '1.16.5', '1.17', '1.17.1']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.server.world.ServerWorld#tick
+    - mc_versions: ['1.14.4', '1.15.2', '1.16.5', '1.17', '1.17.1']
       mapping: mojmap
       reference: net.minecraft.server.level.ServerLevel#tick
     - mc_versions: ['1.19', '1.19.3']
@@ -438,7 +565,11 @@ world_border:
       mapping: mcp
       reference: net.minecraft.world.border.WorldBorder#tick
       caller: net.minecraft.world.World#tick
-    - mc_versions: ['1.14.4', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.world.border.WorldBorder#tick
+      caller: net.minecraft.server.world.ServerWorld#tick
+    - mc_versions: ['1.14.4', '1.15.2', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
       mapping: mojmap
       reference: net.minecraft.world.level.border.WorldBorder#tick
       caller: net.minecraft.server.level.ServerLevel#tick
@@ -448,7 +579,11 @@ world_time_sync:
       mapping: mcp
       reference: net.minecraft.network.play.server.SPacketTimeUpdate
       caller: net.minecraft.server.MinecraftServer#updateTimeLightAndEntities
-    - mc_versions: ['1.14.4', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.client.network.packet.WorldTimeUpdateS2CPacket
+      caller: net.minecraft.server.MinecraftServer#tickWorlds
+    - mc_versions: ['1.14.4', '1.15.2', '1.16.5', '1.17', '1.17.1', '1.19', '1.19.3']
       mapping: mojmap
       reference: net.minecraft.network.protocol.game.ClientboundSetTimePacket
       caller: net.minecraft.server.MinecraftServer#tickChildren
@@ -457,7 +592,11 @@ world_time_update:
     - mc_versions: ['1.12.2', '1.13.2']
       mapping: mcp
       reference: net.minecraft.world.WorldServer#tick
-    - mc_versions: ['1.14.4']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.world.World#tickTime
+      caller: net.minecraft.server.world.ServerWorld#tick
+    - mc_versions: ['1.14.4', '1.15.2']
       mapping: mojmap
       reference: net.minecraft.world.level.Level#tickTime
       caller: net.minecraft.server.level.ServerLevel#tick
@@ -471,7 +610,11 @@ zombie_siege_spawning:
       mapping: mcp
       reference: net.minecraft.village.VillageSiege#tick
       caller: net.minecraft.world.WorldServer#tick
-    - mc_versions: ['1.14.4']
+    - mc_versions: ['1.14.3']
+      mapping: yarn
+      reference: net.minecraft.village.ZombieSiegeManager#tick
+      caller: net.minecraft.server.world.ServerWorld#tick
+    - mc_versions: ['1.14.4', '1.15.2']
       mapping: mojmap
       reference: net.minecraft.world.entity.ai.village.VillageSiege#tick
       caller: net.minecraft.world.level.levelgen.OverworldLevelSource#tickCustomSpawners
