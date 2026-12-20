@@ -1,5 +1,6 @@
 ```
 Game Loop
+    Player Action
     For each world
         World Time Update
         Tile Tick

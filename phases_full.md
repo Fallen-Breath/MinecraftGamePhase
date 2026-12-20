@@ -1,5 +1,6 @@
 ```
 Game Loop
+    Player Action
     Command Function
     For each world
         World Time Sync
