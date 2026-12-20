@@ -3,8 +3,9 @@ Game Loop
     For each world
         World Time Update
         Tile Tick
-        For each chunk
+        For each spawn candidate chunk
             Natural Spawning
+        For each block-ticking chunk
             Chunk Tick
         Block Change Sync
         Chunk Unload

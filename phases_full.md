@@ -10,10 +10,11 @@ Game Loop
         Tile Tick
         Raid
         Ticket
-        For each chunk
+        For each spawn candidate chunk
+            Thunder
             Natural Spawning
+        For each block-ticking chunk
             Chunk Tick
-                Thunder
                 Ice and Snow
                 Random Tick
         Special Spawning
