@@ -2,12 +2,13 @@
 Game Loop
     Player Action
     Command Function
+    World Clock Update
+    Game Time Sync
     For each world
-        World Time Sync
         World Border
         Weather
         Sleeping
-        World Time Update
+        Game Time Update
         Tile Tick
         Raid
         Ticket

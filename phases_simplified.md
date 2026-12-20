@@ -1,8 +1,9 @@
 ```
 Game Loop
     Player Action
+    World Clock Update
     For each world
-        World Time Update
+        Game Time Update
         Tile Tick
         For each spawn candidate chunk
             Natural Spawning
