@@ -40,9 +40,15 @@ phase:
   entity_tracker:
     name: Entity Tracker
     detail: Sync entity updates to the client
+  for_each_block_ticking_chunk:
+    name: For each block-ticking chunk
+    detail: For each chunk in entity-ticking range, do following logics
   for_each_chunk:
     name: For each chunk
     detail: For each chunk has player nearby, do following logics
+  for_each_spawning_chunk:
+    name: For each spawn candidate chunk
+    detail: For each spawn candidate chunk near a non-spectator player, do following logics
   for_each_world:
     name: For each world
     detail: For each world, do following logics
