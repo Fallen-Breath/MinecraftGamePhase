@@ -19,10 +19,10 @@ Game Loop
             Phantom Spawning
             Patrol Spawning
             Cat Spawning
+            Zombie Siege Spawning
         Entity Tracker
         Chunk Unload
         Tile Tick
-        Zombie Siege Spawning
         Portal Cache
         Raid
         Wandering Trader Spawning
