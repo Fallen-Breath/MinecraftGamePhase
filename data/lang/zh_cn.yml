@@ -37,9 +37,15 @@ phase:
   entity_management:
     name: 实体管理
     detail: 加载/卸载那些因区块加载/卸载而增/删的实体
+  entity_sync:
+    name: 实体状态同步
+    detail: 向客户端同步实体状态变化
   entity_tracker:
     name: 实体追踪器
     detail: 向客户端同步实体状态更新
+  entity_tracking:
+    name: 实体追踪关系更新
+    detail: 更新玩家与实体的追踪关系
   for_each_block_ticking_chunk:
     name: 对于每一个参与区块刻的区块
     detail: 对于每一个处于实体运算范围内的区块，执行其下逻辑

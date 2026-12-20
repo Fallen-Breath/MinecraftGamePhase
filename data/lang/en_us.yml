@@ -37,9 +37,15 @@ phase:
   entity_management:
     name: Entity Management
     detail: Load / Unload entities due to chunk load / unload
+  entity_sync:
+    name: Entity State Sync
+    detail: Sync entity state changes to the client
   entity_tracker:
     name: Entity Tracker
     detail: Sync entity updates to the client
+  entity_tracking:
+    name: Entity Tracking Update
+    detail: Update which players track each entity
   for_each_block_ticking_chunk:
     name: For each block-ticking chunk
     detail: For each chunk in entity-ticking range, do following logics
