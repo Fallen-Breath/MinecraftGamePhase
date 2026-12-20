@@ -72,7 +72,13 @@ def gen_page(mcv: MCVersion, file: IO[str]):
 
 	file.write('## {}\n\n'.format(Text('phase_details')))
 
+	printed_phases = set()
+
 	def print_detail(node: PhaseTree):
+		if node.node_id in printed_phases:
+			return
+		printed_phases.add(node.node_id)
+
 		file.write('### {}\n\n'.format(node.name))
 		file.write('{}\n\n'.format(node.detail))
 
