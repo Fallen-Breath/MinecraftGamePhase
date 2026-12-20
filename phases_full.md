@@ -26,13 +26,14 @@ Game Loop
             Zombie Siege Spawning
             Wandering Trader Spawning
         Block Change Sync
-        Entity Tracker
+        Entity Tracking Update
         Chunk Unload
         Block Event
         Dragon Fight
         Entity
         Tile Entity
         Entity Management
+        Entity State Sync
     Network
         Player Entity
     Console
